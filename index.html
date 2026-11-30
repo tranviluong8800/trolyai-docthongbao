@@ -3,67 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tro Ly AI Giong Noi</title>
+<title>Trợ Lý AI</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:linear-gradient(180deg,#6D28D9,#2563EB);color:#fff;min-height:100vh;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.badge{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:13px}
-.card{background:rgba(255,255,255,.18);border-radius:24px;padding:16px;margin-top:14px}
-.tabs{display:flex;gap:8px;margin-top:12px}
-.tabs div{flex:1;text-align:center;padding:10px;border-radius:12px;background:rgba(255,255,255,.15);font-size:14px}
-.tabs .on{background:#fff;color:#6D28D9;font-weight:bold}
-.mic-wrap{text-align:center;margin:28px 0}
-.mic{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:52px;margin:0 auto;cursor:pointer}
-.mic:active{transform:scale(.95)}
-.wave{display:flex;justify-content:center;gap:4px;margin:14px 0;height:24px;align-items:center}
-.wave span{width:4px;background:#fff;border-radius:4px;display:none}
-.listening .wave span{display:block;animation:wave 0.8s infinite alternate}
-@keyframes wave{from{height:6px}to{height:22px}}
-.input{display:flex;gap:8px;margin-top:16px}
-.input input{flex:1;padding:14px;border-radius:14px;border:none;outline:none}
-.input button{padding:0 18px;border:none;border-radius:14px;background:#fff;color:#6D28D9;font-weight:bold}
-.suggest{background:rgba(255,255,255,.15);padding:12px;border-radius:14px;margin-top:14px;font-size:14px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.25);display:flex;padding:12px 0}
-.bottom div{flex:1;text-align:center;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f1f5f9;padding:12px}
+.header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:20px;padding:20px;text-align:center}
+.header h1{font-size:24px}.header p{opacity:.9;font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:#fff;border-radius:16px;padding:14px;cursor:pointer;border:1px solid #e2e8f0}
+.card:active{transform:scale(.97);background:#eef2ff}
+.card b{display:block;margin:6px 0 2px;font-size:14px}.card span{font-size:12px;color:#64748b}
+.chat{background:#fff;border-radius:16px;padding:14px;min-height:200px;margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.msg.ai{background:#eef2ff}.msg.user{background:#4f46e5;color:#fff;margin-left:auto;text-align:right}
+.chip{background:#fff;border:1px solid #ddd6fe;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;display:inline-block;margin:0 6px 6px 0}
+.input-box{background:#fff;border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.input-box input{flex:1;border:0;outline:none;font-size:15px;padding:10px}
+.btn{width:44px;height:44px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex-shrink:0}
+.btn-mic{background:#fee2e2}.btn-mic.recording{background:#ef4444;color:#fff}
+.btn-send{background:#4f46e5;color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><b>Tro ly</b><span class="badge">Dang bat - Chay nen</span><b>BAT</b></div>
-<div class="card">
-<b>Tro Ly AI Giong Noi</b><br><small>Giong Nu - Mien Nam - Giong ngot ngao</small>
-<div class="tabs"><div class="on">Chinh</div><div>Khoa may</div><div>Lai xe</div><div>Chay nen</div></div>
-<div style="margin-top:14px;background:rgba(0,0,0,.2);padding:12px;border-radius:14px">Tu danh thuc: "Hey tro ly"</div>
-<div class="suggest" id="suggest">Hom nay ban muon toi giup gi?</div>
-<div class="mic-wrap" id="wrap">
-<div class="mic" onclick="startListen()">Mic</div>
-<div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div id="status">Cham micro de noi lenh</div>
+<div class="header"><h1>🤖 Trợ Lý AI</h1><p>Giọng Nói • Hình Ảnh • Văn Bản</p></div>
+<div class="grid">
+  <div class="card" data-q="Tạo Hình Ảnh"><div>🎨</div><b>Tạo Hình Ảnh</b><span>Tạo ảnh AI miễn phí</span></div>
+  <div class="card" data-q="Chỉnh Sửa Ảnh"><div>🖼️</div><b>Chỉnh Sửa Ảnh</b><span>Làm đẹp, xóa nền</span></div>
+  <div class="card" data-q="Đọc Văn Bản"><div>📖</div><b>Đọc Văn Bản</b><span>Đọc to văn bản</span></div>
+  <div class="card" data-q="Ghi Âm Giọng Nói"><div>🎙️</div><b>Ghi Âm Giọng Nói</b><span>Chuyển giọng nói thành chữ</span></div>
+  <div class="card" data-q="Hỏi Đáp Nhanh"><div>💬</div><b>Hỏi Đáp Nhanh</b><span>Hỏi gì cũng trả lời</span></div>
+  <div class="card" data-q="Viết CapCut"><div>✍️</div><b>Viết CapCut</b><span>Viết caption viral</span></div>
 </div>
-<div class="input"><input id="txt" placeholder="Nhap lenh cho tro ly..."><button onclick="sendText()">Gui</button></div>
+<div class="chat" id="chat"><div class="msg ai">👋 Chào anh! Em là Trợ Lý AI. Anh bấm thử 1 nút ở trên xem.</div></div>
+<div>
+  <span class="chip" data-q="Tạo ảnh mèo dễ thương">🐱 Tạo ảnh mèo</span>
+  <span class="chip" data-q="Viết capcut bán hàng">🛍️ Viết capcut</span>
+  <span class="chip" data-q="Kể 1 câu chuyện cười">😂 Kể chuyện cười</span>
 </div>
-<div class="bottom"><div>Tro ly</div><div>Thong bao</div><div>Lich su</div><div>Cai dat</div></div>
+<div class="input-box" style="margin-top:12px">
+  <button class="btn btn-mic" id="micBtn">🎙️</button>
+  <input id="input" placeholder="Bạn muốn làm gì...">
+  <button class="btn btn-send" id="sendBtn">➤</button>
+</div>
 <script>
-function vibrate(){if(navigator.vibrate) navigator.vibrate(15)}
-function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';speechSynthesis.speak(u)}
-function startListen(){
-vibrate();
-document.getElementById('wrap').classList.add('listening');
-document.getElementById('status').innerText='Dang lang nghe...';
-let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
-rec.lang='vi-VN';rec.start();
-rec.onresult=(e)=>{let t=e.results[0][0].transcript;document.getElementById('txt').value=t;answer(t)};
-rec.onend=()=>{document.getElementById('wrap').classList.remove('listening');document.getElementById('status').innerText='Cham micro de noi lenh'}
+const chat=document.getElementById('chat');
+const input=document.getElementById('input');
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+function reply(t){
+  const low=t.toLowerCase();
+  if(low.includes('ảnh')||low.includes('mèo')||low.includes('tạo')) return '🎨 Em đã hiểu: <b>'+t+'</b><br><br><img src="https://picsum.photos/600/400?random='+Date.now()+'" style="width:100%;border-radius:12px">';
+  if(low.includes('capcut')||low.includes('bán')) return '✍️ <b>Caption viral:</b><br>🔥 SIÊU PHẨM MỚI VỀ!<br>Chấm "." để báo giá ngay!';
+  if(low.includes('cười')) return '😂 Hai con mèo nói chuyện, một con hỏi sao mày béo thế? Con kia đáp: Vì tao ăn cơm nhà, không phải đi làm!';
+  if(low.includes('đọc')){ try{let u=new SpeechSynthesisUtterance('Xin chào, em là trợ lý AI');u.lang='vi-VN';speechSynthesis.speak(u);}catch(e){} return '📖 Em đang đọc cho anh nghe rồi đó!';}
+  if(low.includes('ghi âm')||low.includes('giọng')) return '🎙️ Anh bấm nút mic màu đỏ ở dưới để nói nhé!';
+  return '💬 Anh hỏi: <b>'+t+'</b><br>Em hiểu rồi! Anh thử gõ "Tạo ảnh mèo" hoặc "Viết capcut" đi!';
 }
-function sendText(){answer(document.getElementById('txt').value)}
-function answer(q){
-q=q.toLowerCase();
-let a='Toi nghe roi, ban vua noi: '+q;
-if(q.includes('thoi tiet')) a='Hom nay thoi tiet co the co mua, ban di ra ngoai nho mang theo o nhe.';
-if(q.includes('chao')) a='Chao ban, hom nay ban muon toi giup gi?';
-speak(a);
-document.getElementById('suggest').innerText=a;
+function handleText(t){
+  if(!t) return;
+  addMsg(t,'user');
+  const lo=addMsg('⏳ Đang suy nghĩ...','ai');
+  setTimeout(()=>{lo.innerHTML=reply(t);},400);
 }
+document.getElementById('sendBtn').addEventListener('click',()=>{const v=input.value.trim();input.value='';handleText(v);});
+input.addEventListener('keydown',(e)=>{if(e.key==='Enter'){const v=input.value.trim();input.value='';handleText(v);}});
+document.querySelectorAll('.card, .chip').forEach(el=>{
+  el.addEventListener('click',()=>{ handleText(el.getAttribute('data-q')); });
+});
+document.getElementById('micBtn').addEventListener('click', async ()=>{
+  const btn=document.getElementById('micBtn');
+  addMsg('🎙️ Đang nghe... anh nói đi!','ai');
+  btn.classList.add('recording');
+  try{
+    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition){
+      const SR=window.Capacitor.Plugins.SpeechRecognition;
+      const perm=await SR.requestPermissions();
+      if(perm && perm.speechRecognition==='granted'){
+        await SR.start({language:'vi-VN', partialResults:false});
+        SR.addListener('listeningState',()=>{});
+        const res=await new Promise((resolve)=>{
+          SR.addListener('result',(data)=>{ resolve(data.matches ? data.matches[0] : ''); });
+          setTimeout(()=>resolve(''),8000);
+        });
+        await SR.stop().catch(()=>{});
+        btn.classList.remove('recording');
+        if(res){ input.value=res; handleText(res); } else { addMsg('😅 Em chưa nghe rõ, anh nói lại giúp em nhé!','ai'); }
+        return;
+      }
+    }
+    const WSR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!WSR){ btn.classList.remove('recording'); addMsg('⚠️ Máy này chưa cho phép mic trên Web. Anh gõ chữ giúp em nhé!','ai'); return; }
+    const rec=new WSR(); rec.lang='vi-VN';
+    rec.onresult=(e)=>{ btn.classList.remove('recording'); handleText(e.results[0][0].transcript); };
+    rec.onerror=()=>{ btn.classList.remove('recording'); addMsg('⚠️ Mic bị chặn quyền. Anh vào Cài đặt > Ứng dụng > Trợ Lý AI > Quyền > bật Micro giúp em!','ai'); };
+    rec.onend=()=>{ btn.classList.remove('recording'); };
+    rec.start();
+  }catch(err){
+    btn.classList.remove('recording');
+    addMsg('⚠️ Chưa bật quyền Mic. Anh vào Cài đặt > Ứng dụng > Trợ Lý AI > Quyền > bật Micro rồi thử lại!','ai');
+  }
+});
 </script>
 </body>
 </html>
