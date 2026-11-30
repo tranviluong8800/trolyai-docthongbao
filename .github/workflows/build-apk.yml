@@ -32,8 +32,12 @@ jobs:
           cp -r *.css *.js www/ 2>/dev/null || true
           ls www/
 
-      - name: Sync Capacitor
-        run: npx cap sync android
+      - name: Create Android project
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          ls android/
 
       - name: Build APK
         run: |
