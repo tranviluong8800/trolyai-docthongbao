@@ -1,0 +1,16 @@
+{
+  "name": "Tro Ly AI Giong Noi",
+  "short_name": "Tro Ly AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#6D28D9",
+  "theme_color": "#6D28D9",
+  "description": "Tro Ly AI Giong Noi - Hey tro ly",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
