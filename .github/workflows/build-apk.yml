@@ -1,45 +1,51 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trợ Lý AI</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f1f5f9;min-height:100vh;padding:12px}
-.header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:20px;padding:20px;text-align:center;margin-bottom:12px}
-.header h1{font-size:24px}
-.header p{opacity:.9;font-size:13px;margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:#fff;border-radius:16px;padding:14px;text-align:left;cursor:pointer;border:1px solid #e2e8f0}
-.card:active{transform:scale(.97);background:#eef2ff}
-.card .icon{font-size:26px}
-.card b{display:block;margin:6px 0 2px;font-size:14px}
-.card span{font-size:12px;color:#64748b}
-.chat{background:#fff;border-radius:16px;padding:14px;min-height:220px;margin-bottom:12px}
-.msg{padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px;line-height:1.5;max-width:90%}
-.msg.ai{background:#eef2ff}
-.msg.user{background:#4f46e5;color:#fff;margin-left:auto;text-align:right}
-.suggest{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:#fff;border:1px solid #ddd6fe;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
-.chip:active{background:#ddd6fe}
-.input-box{background:#fff;border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;position:sticky;bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
-.input-box input{flex:1;border:0;outline:none;font-size:15px;padding:10px}
-.btn{width:44px;height:44px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex-shrink:0}
-.btn-mic{background:#fee2e2}
-.btn-mic.recording{background:#ef4444;color:#fff;animation:pulse 1s infinite}
-.btn-send{background:#4f46e5;color:#fff}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-img.gen{width:100%;border-radius:12px;margin-top:8px}
-</style>
-</head>
-<body>
-<div class="header"><h1>🤖 Trợ Lý AI</h1><p>Giọng Nói • Hình Ảnh • Văn Bản</p></div>
+name: Build APK
 
-<div class="grid">
-  <div class="card" onclick="quick('Tạo Hình Ảnh')"><div class="icon">🎨</div><b>Tạo Hình Ảnh</b><span>Tạo ảnh AI miễn phí</span></div>
-  <div class="card" onclick="quick('Chỉnh Sửa Ảnh')"><div class="icon">🖼️</div><b>Chỉnh Sửa Ảnh</b><span>Làm đẹp, xóa nền</span></div>
-  <div class="card" onclick="quick('Đọc Văn Bản')"><div class="icon">📖</div><b>Đọc Văn Bản</b><span>Đọc to văn bản</span></div>
-  <div class="card" onclick="quick('Ghi Âm Giọng Nói')"><div class="icon">🎙️</div><b>Ghi Âm Giọng Nói</b><span>Chuyển giọng nói thành chữ</span></div>
-  <div class="card" onclick="quick('Hỏi Đáp Nhanh')"><div class="icon">💬</div><b>Hỏi Đáp Nhanh</b><span>Hỏi gì cũng trả lời</span></div>
-  <div class="card" onclick="quick
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare web folder
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp index.html www/
+          ls www/
+
+      - name: Create Android project
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tro-ly-ai-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
