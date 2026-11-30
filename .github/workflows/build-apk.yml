@@ -25,10 +25,15 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Sync Capacitor
+      - name: Prepare web folder
         run: |
-          npx cap sync android || npx cap add android
-          npx cap sync android
+          mkdir -p www
+          cp index.html www/ 2>/dev/null || true
+          cp -r *.css *.js www/ 2>/dev/null || true
+          ls www/
+
+      - name: Sync Capacitor
+        run: npx cap sync android
 
       - name: Build APK
         run: |
