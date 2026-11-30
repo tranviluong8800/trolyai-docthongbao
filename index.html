@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tro Ly AI Giong Noi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:linear-gradient(180deg,#6D28D9,#2563EB);color:#fff;min-height:100vh;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:13px}
+.card{background:rgba(255,255,255,.18);border-radius:24px;padding:16px;margin-top:14px}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs div{flex:1;text-align:center;padding:10px;border-radius:12px;background:rgba(255,255,255,.15);font-size:14px}
+.tabs .on{background:#fff;color:#6D28D9;font-weight:bold}
+.mic-wrap{text-align:center;margin:28px 0}
+.mic{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:52px;margin:0 auto;cursor:pointer}
+.mic:active{transform:scale(.95)}
+.wave{display:flex;justify-content:center;gap:4px;margin:14px 0;height:24px;align-items:center}
+.wave span{width:4px;background:#fff;border-radius:4px;display:none}
+.listening .wave span{display:block;animation:wave 0.8s infinite alternate}
+@keyframes wave{from{height:6px}to{height:22px}}
+.input{display:flex;gap:8px;margin-top:16px}
+.input input{flex:1;padding:14px;border-radius:14px;border:none;outline:none}
+.input button{padding:0 18px;border:none;border-radius:14px;background:#fff;color:#6D28D9;font-weight:bold}
+.suggest{background:rgba(255,255,255,.15);padding:12px;border-radius:14px;margin-top:14px;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.25);display:flex;padding:12px 0}
+.bottom div{flex:1;text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><b>Tro ly</b><span class="badge">Dang bat - Chay nen</span><b>BAT</b></div>
+<div class="card">
+<b>Tro Ly AI Giong Noi</b><br><small>Giong Nu - Mien Nam - Giong ngot ngao</small>
+<div class="tabs"><div class="on">Chinh</div><div>Khoa may</div><div>Lai xe</div><div>Chay nen</div></div>
+<div style="margin-top:14px;background:rgba(0,0,0,.2);padding:12px;border-radius:14px">Tu danh thuc: "Hey tro ly"</div>
+<div class="suggest" id="suggest">Hom nay ban muon toi giup gi?</div>
+<div class="mic-wrap" id="wrap">
+<div class="mic" onclick="startListen()">Mic</div>
+<div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div id="status">Cham micro de noi lenh</div>
+</div>
+<div class="input"><input id="txt" placeholder="Nhap lenh cho tro ly..."><button onclick="sendText()">Gui</button></div>
+</div>
+<div class="bottom"><div>Tro ly</div><div>Thong bao</div><div>Lich su</div><div>Cai dat</div></div>
+<script>
+function vibrate(){if(navigator.vibrate) navigator.vibrate(15)}
+function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';speechSynthesis.speak(u)}
+function startListen(){
+vibrate();
+document.getElementById('wrap').classList.add('listening');
+document.getElementById('status').innerText='Dang lang nghe...';
+let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+rec.lang='vi-VN';rec.start();
+rec.onresult=(e)=>{let t=e.results[0][0].transcript;document.getElementById('txt').value=t;answer(t)};
+rec.onend=()=>{document.getElementById('wrap').classList.remove('listening');document.getElementById('status').innerText='Cham micro de noi lenh'}
+}
+function sendText(){answer(document.getElementById('txt').value)}
+function answer(q){
+q=q.toLowerCase();
+let a='Toi nghe roi, ban vua noi: '+q;
+if(q.includes('thoi tiet')) a='Hom nay thoi tiet co the co mua, ban di ra ngoai nho mang theo o nhe.';
+if(q.includes('chao')) a='Chao ban, hom nay ban muon toi giup gi?';
+speak(a);
+document.getElementById('suggest').innerText=a;
+}
+</script>
+</body>
+</html>
